@@ -1,0 +1,39 @@
+{
+    "name": "Быстрый старт 2.0",
+    "short_name": "Быстрый старт",
+    "description": "Тренировки на 30 дней, меню и рецепты",
+    "start_url": "./index.html",
+    "id": "/faststart20-pwa",
+    "display": "standalone",
+    "background_color": "#141a0f",
+    "theme_color": "#141a0f",
+    "orientation": "portrait",
+    "scope": "./",
+    "lang": "ru",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

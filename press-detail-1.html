@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <script src="access-control.js"></script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Быстрый старт">
+  <link rel="apple-touch-icon" href="icon-192.png">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Быстрый старт 2.0 — Пресс: Тренировка 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="assets/nav.css">
+</head>
+
+<body class="bg-app-bg">
+
+    <div id="app" class="max-w-2xl mx-auto pb-28">
+        <!-- Видеоплеер -->
+        <div class="bg-card-bg rounded-4xl shadow-xl p-6">
+
+            <div class="relative bg-black/80 aspect-[9/16] mt-4 rounded-2xl overflow-hidden">
+                <video class="w-full h-full" controls playsinline>
+                    <source
+                        src="https://file-storage.bothelp.io/myuppy/e7/e70f/e70f45884392de112aeed3d154f090b0/%D0%BF%D1%80%D0%B5%D1%81%D1%81%20%D1%82%D1%80%D0%B5%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B01.mp4"
+                        type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+        </div>
+
+        <!-- Информация о тренировке -->
+        <div class="p-6 space-y-6">
+            <div id="workout-info" class="bg-card-bg rounded-4xl shadow-xl p-6">
+                <!-- Заголовок и детали будут вставлены сюда -->
+            </div>
+
+            <!-- Список упражнений -->
+            <div class="bg-card-bg rounded-4xl shadow-xl p-6">
+                <h2 class="text-2xl font-bold text-dark-charcoal mb-4">Упражнения</h2>
+                <div id="exercises-list" class="space-y-2">
+                    <!-- Упражнения будут вставлены сюда -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Нижнее меню -->
+    <nav class="bottom-nav app-nav is-fixed" aria-label="Основное меню">
+        <a href="main.html" class="nav-item"><span class="nav-ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"/></svg></span><span>Главная</span></a>
+        <a href="https://t.me/MyuppyTeam" class="nav-item" target="_blank" rel="noopener"><span class="nav-ic"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.6,27.4a10,10,0,0,0-10.4-1.6L30.4,101.3a10,10,0,0,0,.9,18.8l57.4,18.4,22.7,70.1a10,10,0,0,0,16.6,3.9l31.6-30.9,51.8,38a10,10,0,0,0,15.7-5.8l36-174.5A10,10,0,0,0,229.6,27.4Z"/></svg></span><span>Поддержка</span></a>
+    </nav>
+
+    <script>
+        const workout = {
+            id: 1,
+            title: 'Тренировка 1',
+            duration: 20,
+            exercisesCount: 5,
+            category: 'Пресс',
+            color: 'purple',
+            exercises: [
+                { name: 'Вакуум', duration: '5-7 раз' },
+                { name: 'Планка', duration: '3/45 секунд' },
+                { name: 'Русский твист', duration: '3 подхода по 20 раз' },
+                { name: 'Лодочка', duration: '10 глубоких вдохов-выдохов 3 подхода' },
+                { name: 'Тянемся к носкам', duration: '2 подхода 20 раз' }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const workoutInfoContainer = document.getElementById('workout-info');
+            const exercisesListContainer = document.getElementById('exercises-list');
+
+            document.title = `FitFlow - Пресс: ${workout.title}`;
+
+            workoutInfoContainer.innerHTML = `
+                <h1 class="text-3xl font-bold text-dark-charcoal">${workout.title}</h1>
+                <p class="text-text-secondary mt-2 font-medium">
+                    ${workout.duration} мин &bull; ${workout.exercisesCount} упр.
+                </p>
+            `;
+
+            workout.exercises.forEach((ex, index) => {
+                const exerciseItem = document.createElement('div');
+                exerciseItem.className = 'exercise-item flex items-center space-x-4 p-4 rounded-2xl transition-colors duration-300';
+
+                // Применяем цвет для подсветки
+                if (index === 0) {
+                    exerciseItem.classList.add('bg-accent-purple');
+                }
+
+                exerciseItem.innerHTML = `
+                    <div class="flex-grow">
+                        <p class="font-bold text-dark-charcoal">${ex.name}</p>
+                        <p class="text-text-secondary">${ex.duration}</p>
+                    </div>
+                    <div class="exercise-number text-2xl font-bold ${index === 0 ? 'text-purple-600' : 'text-gray-300'} transition-colors">
+                        ${String(index + 1).padStart(2, '0')}
+                    </div>
+                `;
+
+                exercisesListContainer.appendChild(exerciseItem);
+            });
+        });
+    </script>
+
+    <script>
+        // Логика для кастомного плеера вынесена для применения ко всем страницам
+        document.addEventListener('DOMContentLoaded', () => {
+            const video = document.getElementById('workout-video');
+            const playButtonOverlay = document.getElementById('play-button-overlay');
+
+            if (video && playButtonOverlay) {
+                const togglePlay = () => {
+                    if (video.paused) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                };
+
+                playButtonOverlay.addEventListener('click', togglePlay);
+                video.addEventListener('click', togglePlay);
+
+                video.addEventListener('play', () => {
+                    playButtonOverlay.style.opacity = '0';
+                    playButtonOverlay.style.pointerEvents = 'none';
+                });
+
+                video.addEventListener('pause', () => {
+                    playButtonOverlay.style.opacity = '1';
+                    playButtonOverlay.style.pointerEvents = 'auto';
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>
